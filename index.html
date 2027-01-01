@@ -1065,7 +1065,8 @@ document.querySelectorAll('.calc').forEach(i=>i.value='');$('note').value='';if(
 photos=[];savedPids=new Set();padC.set([]);padK.set([]);
 curId=newId();calc();drawThumbs();window.scrollTo({top:0,behavior:'smooth'});toast(t('newDone'))});
 
-applyLang();boot();
+applyLang();
+(async()=>{try{await loadScript('sales-ui.js');await loadScript('sales.js');cosmoSales({$,D,E,t,f,sg,cls,esc,pid,toast,idb,loadImg,loadData,edOpen,getCfg,getLang:()=>lang,getName:()=>myName});applyLang()}catch(e){console.error(e)}boot()})();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
